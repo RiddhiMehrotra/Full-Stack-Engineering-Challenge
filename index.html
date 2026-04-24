@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BFHL Hierarchy Processor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    pre {
+      background-color: #111827;
+      color: #d1d5db;
+      padding: 15px;
+      border-radius: 10px;
+      overflow-x: auto; 
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>BFHL Hierarchy Processor</h2>
+
+    <p>Enter edges separated by commas:</p>
+
+    <textarea id="input">A->B, A->C, B->D, X->Y, Y->Z, Z->X, hello, A->B</textarea>
+
+    <br>
+
+    <button onclick="submitData()">Submit</button>
+
+    <h3>Response:</h3>
+    <pre id="output">Result will appear here...</pre>
+</div>
+
+<script>
+async function submitData() {
+        const input = document.getElementById("input").value;
+
+        const data = input
+            .split(",")
+            .map(x => x.trim())
+            .filter(x => x.length > 0);
+
+        try {
+            const res = await fetch("/bfhl", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ data })
+            });
+
+            const result = await res.json();
+            document.getElementById("output").textContent =
+                JSON.stringify(result, null, 2);
+
+        } catch (err) {
+            document.getElementById("output").textContent =
+                "API call failed. Please try again.";
+        }
+}
+</script>
+
+</body>
+</html>
